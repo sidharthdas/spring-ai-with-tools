@@ -1,0 +1,17 @@
+server:
+  port: 9109
+  servlet:
+    context-path: /spring/ai
+
+messaging:
+  application-id: spring-ai-service
+
+spring:
+  ai:
+    openai:
+      api-key: ''
+      chat:
+        options:
+          model: 'gpt-oss-120b'
+        base-url: 'https://<URL>/v1/openai'
+        completions-path: '/chat/completions'

@@ -1,0 +1,63 @@
+
+{
+  "info": {
+    "_postman_id": "593e1ea1-174d-49f7-8766-f9a5971e26ea",
+    "name": "spring-ai",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Spring AI Ask V2 With Temprature Control",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "Can you write a code to add 2 numbers in java\r\n\r\n"
+        },
+        "url": {
+          "raw": "http://localhost:9109/spring/ai/api/ask/v2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9109",
+          "path": [
+            "spring",
+            "ai",
+            "api",
+            "ask",
+            "v2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Spring AI Ask",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "Can you write a code to add 2 numbers in java\r\n\r\n"
+        },
+        "url": {
+          "raw": "http://localhost:9109/spring/ai/api/ask",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9109",
+          "path": [
+            "spring",
+            "ai",
+            "api",
+            "ask"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
