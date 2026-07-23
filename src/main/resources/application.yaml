@@ -15,3 +15,16 @@ spring:
           model: 'gpt-oss-120b'
         base-url: 'https://<URL>/v1/openai'
         completions-path: '/chat/completions'
+    mcp:
+      client:
+        enabled: true
+        name: spring-ai-service
+        version: 1.0.0
+        request-timeout: 30s
+        type: SYNC #SYNC (default) or ASYNC
+        toolCallback:
+          enabled: true #exposes MCP tools as ToolCallback beans (default true)
+        sse:
+          connection:
+            log-server : ## any no of servers you can define here
+              url: http://localhost:9090

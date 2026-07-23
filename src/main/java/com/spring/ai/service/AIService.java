@@ -1,11 +1,13 @@
 package com.spring.ai.service;
 
+import io.modelcontextprotocol.client.McpSyncClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;
 import org.springframework.ai.model.function.FunctionCallback;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
@@ -24,11 +26,22 @@ public class AIService {
 
     private final OpenAiChatModel chatModel;
     private final FunctionCallback logFunctionCallback;
+    private final List<FunctionCallback> mcpToolCallbackList;
 
     @Autowired
-    public AIService(OpenAiChatModel chatModel, FunctionCallback logFunctionCallback) {
+    public AIService(OpenAiChatModel chatModel, FunctionCallback logFunctionCallback,
+                     List<McpSyncClient> mcpSyncClients) {
         this.chatModel = chatModel;
         this.logFunctionCallback = logFunctionCallback;
+        if(mcpSyncClients.isEmpty()) {
+            mcpToolCallbackList = List.of();
+        } else {
+            List<FunctionCallback> converted = new ArrayList<>();
+            for(var tc: new SyncMcpToolCallbackProvider(mcpSyncClients).getToolCallbacks()) {
+                converted.add(tc);
+            }
+            this.mcpToolCallbackList = converted;
+        }
     }
 
     public String generateResponse(String prompt) {
@@ -55,7 +68,7 @@ public class AIService {
         Prompt promptObj = new Prompt(new UserMessage(prompt),
                 OpenAiChatOptions.builder()
                         .temperature(temperature)
-                        .toolCallbacks()
+                        .toolCallbacks(mcpToolCallbackList)
                         .maxTokens(maxTokens)
                         .build());
 
